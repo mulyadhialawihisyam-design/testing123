@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Utama</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 80px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar.expand {
+            width: 260px;
+        }
+
+        .menu-text {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .sidebar.expand .menu-text {
+            opacity: 1;
+        }
+
+        .search-box {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .sidebar.expand .search-box {
+            opacity: 1;
+        }
+
+        .menu-item {
+            transition: all 0.2s ease;
+        }
+
+        .menu-item svg {
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover svg {
+            color: #ffffff;
+        }
+
+        .menu-item.active {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        .menu-item.active svg {
+            color: #000000;
+        }
+
+        .home-btn {
+            transition: all 0.2s ease;
+        }
+
+        .home-btn:active {
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 flex">
+
+    <!-- HOME BUTTON -->
+    <button onclick="toggleSidebar()" 
+        class="home-btn fixed top-5 left-5 z-50 bg-slate-900 text-white px-4 py-2 rounded-xl shadow-lg font-bold">
+        ☰
+    </button>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar" class="sidebar h-screen bg-[#0f172a] text-white flex flex-col p-4 pl-16">
+
+        <!-- HEADER -->
+        <div class="flex items-center justify-between mb-6">
+            <span class="menu-text font-bold text-lg">Muly@.Id</span>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="search-box mb-6">
+            <input type="text" placeholder="Search..." 
+                class="w-full p-2 rounded-lg bg-slate-800 text-sm outline-none text-white">
+        </div>
+
+        <!-- MENU -->
+        <div class="flex flex-col gap-2 flex-1">
+
+            <!-- MENU 1 -->
+            <button onclick="setActive(this); loadPage('bobot')" 
+                class="menu-item flex items-center gap-4 p-3 rounded-xl hover:bg-slate-800 text-slate-400">
+
+                <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+                    <path d="M3 7l9-4 9 4-9 4-9-4zm0 5l9 4 9-4v5l-9 4-9-4v-5z"/>
+                </svg>
+
+                <span class="menu-text">Bobot Packer</span>
+            </button>
+
+            <!-- MENU 2 -->
+            <button onclick="setActive(this); loadPage('analisa')" 
+                class="menu-item flex items-center gap-4 p-3 rounded-xl hover:bg-slate-800 text-slate-400">
+
+                <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+                    <path d="M5 9h3v10H5V9zm5-4h3v14h-3V5zm5 8h3v6h-3v-6z"/>
+                </svg>
+
+                <span class="menu-text">Analisa</span>
+            </button>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="mt-auto flex items-center gap-3 p-3 bg-slate-800 rounded-xl">
+            <img src="https://i.imgur.com/aiiFWIX.jpeg" 
+                class="w-8 h-8 rounded-full object-cover">
+
+            <div class="menu-text text-xs">
+                <div class="font-bold">Mulya</div>
+                <div class="text-slate-400">Admin</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="flex-1 h-screen">
+        <iframe id="frame" class="w-full h-full border-0"></iframe>
+    </div>
+
+    <script>
+        let isExpand = false;
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+
+            isExpand = !isExpand;
+
+            if (isExpand) {
+                sidebar.classList.add('expand');
+            } else {
+                sidebar.classList.remove('expand');
+            }
+        }
+
+        function loadPage(type) {
+            const frame = document.getElementById('frame');
+
+            if (type === 'bobot') {
+                frame.src = "https://mulyadhialawihisyam-design.github.io/bobotpacker/";
+            }
+
+            if (type === 'analisa') {
+                frame.src = "https://mulyadhialawihisyam-design.github.io/analisa_invoicedroping/";
+            }
+        }
+
+        function setActive(element) {
+            const items = document.querySelectorAll('.menu-item');
+
+            items.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+
+            element.classList.add('active');
+        }
+
+        // DEFAULT LOAD
+        loadPage('bobot');
+    </script>
+
+</body>
+</html>
